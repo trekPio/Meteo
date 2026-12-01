@@ -1,5 +1,5 @@
 {
- "fetched": 1796134863,
+ "fetched": 1796135136,
  "home": [
   52.531,
   19.146
@@ -17,6 +17,26 @@
    "temp": -1.4,
    "hum": 89,
    "pres": 1037.2
+  },
+  {
+   "id": "70:ee:50:36:b7:d2",
+   "city": "Nowa Wieś",
+   "street": null,
+   "lat": 52.586651,
+   "lon": 18.998534,
+   "alt": 66,
+   "km": 11.7,
+   "t": 1796134945,
+   "temp": -0.3,
+   "hum": 81,
+   "pres": 1030.7,
+   "rain_1h": 0,
+   "rain_24h": 0,
+   "rain_live": 0,
+   "wind": 6,
+   "wind_dir": 206,
+   "gust": 35,
+   "gust_dir": 144
   },
   {
    "id": "70:ee:50:b5:01:0c",
@@ -37,6 +57,19 @@
    "wind_dir": 130,
    "gust": 5,
    "gust_dir": -1
+  },
+  {
+   "id": "70:ee:50:29:58:5c",
+   "city": "Włocławek",
+   "street": null,
+   "lat": 52.646618,
+   "lon": 19.040554,
+   "alt": 56,
+   "km": 14.7,
+   "t": 1796134803,
+   "temp": 3.4,
+   "hum": 66,
+   "pres": 1032.6
   },
   {
    "id": "70:ee:50:00:5c:9e",
@@ -100,6 +133,26 @@
    "rain_live": 0
   },
   {
+   "id": "70:ee:50:03:a9:86",
+   "city": "Włocławek",
+   "street": null,
+   "lat": 52.6717664915241,
+   "lon": 19.0341567993164,
+   "alt": 57,
+   "km": 17.4,
+   "t": 1796134716,
+   "temp": 1.7,
+   "hum": 73,
+   "pres": 1033.3,
+   "rain_1h": 0,
+   "rain_24h": 0,
+   "rain_live": 0,
+   "wind": 2,
+   "wind_dir": 120,
+   "gust": 6,
+   "gust_dir": 126
+  },
+  {
    "id": "70:ee:50:b9:30:b0",
    "city": "Brześć Kujawski",
    "street": null,
@@ -107,17 +160,17 @@
    "lon": 18.9150943756104,
    "alt": 77,
    "km": 17.8,
-   "t": 1796134303,
-   "temp": -0.8,
-   "hum": 80,
-   "pres": 1030,
+   "t": 1796134907,
+   "temp": -0.9,
+   "hum": 81,
+   "pres": 1029.9,
    "rain_1h": 0,
    "rain_24h": 0,
    "rain_live": 0,
    "wind": 1,
    "wind_dir": -1,
-   "gust": 2,
-   "gust_dir": -1
+   "gust": 3,
+   "gust_dir": 194
   },
   {
    "id": "70:ee:50:bc:95:5a",
