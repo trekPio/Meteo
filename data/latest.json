@@ -1,7 +1,7 @@
 {
- "t": 1796529657,
+ "t": 1796529896,
  "src": "auto",
- "fetched": 1796529668,
+ "fetched": 1796529934,
  "values": {
   "outdoor.temperature": -1.6,
   "outdoor.feels_like": -1.6,
@@ -10,8 +10,8 @@
   "outdoor.vpd": 0.002,
   "outdoor.humidity": 99.0,
   "indoor.temperature": 21.3,
-  "indoor.humidity": 44.0,
-  "indoor.dew_point": 8.6,
+  "indoor.humidity": 43.0,
+  "indoor.dew_point": 8.2,
   "indoor.feels_like": 21.3,
   "indoor.app_tempin": 20.9,
   "solar_and_uvi.solar": 0.0,
@@ -29,8 +29,8 @@
   "wind.wind_gust": 1.2,
   "wind.wind_direction": 11.0,
   "wind.10_minute_average_wind_direction": 11.0,
-  "pressure.relative": 1027.2,
-  "pressure.absolute": 1027.2,
+  "pressure.relative": 1027.0,
+  "pressure.absolute": 1027.0,
   "battery.haptic_array_battery": 2.02,
   "battery.haptic_array_capacitor": 1.7
  },
