@@ -1,7 +1,7 @@
 {
- "t": 1796526296,
+ "t": 1796526596,
  "src": "auto",
- "fetched": 1796526333,
+ "fetched": 1796526640,
  "values": {
   "outdoor.temperature": -1.5,
   "outdoor.feels_like": -3.5,
@@ -29,8 +29,8 @@
   "wind.wind_gust": 2.6,
   "wind.wind_direction": 321.0,
   "wind.10_minute_average_wind_direction": 321.0,
-  "pressure.relative": 1026.9,
-  "pressure.absolute": 1026.9,
+  "pressure.relative": 1026.8,
+  "pressure.absolute": 1026.8,
   "battery.haptic_array_battery": 2.04,
   "battery.haptic_array_capacitor": 1.7
  },
