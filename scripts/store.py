@@ -5,7 +5,7 @@ import os
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -102,10 +102,19 @@ def rebuild_rain_norms():
         return
     pre = "rainfall_piezo." if any("rainfall_piezo.daily" in r for r in rows) else "rainfall."
     mx = lambda k: max((r.get(pre + k) or 0) for r in rows)
-    daily = defaultdict(float)
+    # Suma dnia = przyrost licznika rocznego względem poprzedniego dnia (odporne na niewyzerowany
+    # licznik dzienny); gdy brak poprzedniego dnia lub licznik się cofnął – maksimum licznika dziennego.
+    dmax, ymax = defaultdict(float), {}
     for r in rows:
         d = day_of(r["t"])
-        daily[d] = max(daily[d], r.get(pre + "daily") or 0)
+        dmax[d] = max(dmax[d], r.get(pre + "daily") or 0)
+        if r.get(pre + "yearly") is not None:
+            ymax[d] = max(ymax.get(d, 0), r[pre + "yearly"])
+    daily = {}
+    for d in sorted(dmax):
+        p = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
+        dy = round(ymax[d] - ymax[p], 1) if d in ymax and p in ymax else None
+        daily[d] = dy if dy is not None and dy >= 0 else dmax[d]
     total = sum(daily.values())
     norms = {
         "event": mx("event"), "1_hour": mx("1_hour"), "24_hours": mx("24_hours"),
