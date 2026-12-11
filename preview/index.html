@@ -222,6 +222,7 @@
   .tzbox > .gauge { box-shadow:0 20px 60px rgba(0,0,0,.5); }
   .tzbox > .mx { position:absolute; top:-15px; right:-15px; z-index:3; width:32px; height:32px; border:1px solid #4c5869; border-radius:50%; background:#2e3640; color:var(--fg); cursor:pointer; font-size:17px; display:flex; align-items:center; justify-content:center; }
   .tzbox > .mx:hover { background:#3b4552; }
+  .vval .dec, .wspd .dec { font-size:.75em; margin-left:.04em; }   /* cyfry dziesiętne: 3/4 wysokości, bez przecinka */
 </style>
 </head>
 <body>
@@ -493,8 +494,8 @@ function updateRainTile(v, norms) {
   document.getElementById("rCloud").innerHTML =
     `<path d="M34 76 h54 a18 18 0 0 0 0 -36 a26 26 0 0 0 -50 -6 a20 20 0 0 0 -4 42 z" fill="none" stroke="${FG}" stroke-width="6" stroke-linejoin="round"/>
      <g stroke="${drop}" stroke-width="5" stroke-linecap="round"><line x1="42" y1="86" x2="37" y2="98"/><line x1="60" y1="96" x2="55" y2="108"/><line x1="78" y1="86" x2="73" y2="98"/></g>`;
-  document.getElementById("rRate").textContent = fmt(pick(v, "rainRate"));
-  document.getElementById("rDay").textContent = fmt(pick(v, "rainDay"));
+  setNum(document.getElementById("rRate"), fmt(pick(v, "rainRate")));
+  setNum(document.getElementById("rDay"), fmt(pick(v, "rainDay")));
   const st = document.getElementById("rState");
   st.textContent = raining ? "Pada" : "Brak opadu"; st.style.color = raining ? "#88c0d0" : "var(--muted)";
   for (const [k, label, nk, desc, kind] of RAIN_ROWS) {
@@ -565,7 +566,7 @@ function updateGauges(v, rows = []) {
     const cv = key === "temp" ? tConv : key === "press" ? pConv : (x) => x, dk = DK(key);
     const val = cv(pick(v, dk));
     if (key === "temp") animTemp(document.getElementById("v-temp"), val, dec, tempUnit + tMode);
-    else document.getElementById("v-" + key).textContent = val == null ? "–" : f(val, key === "press" ? 0 : dec);
+    else setNum(document.getElementById("v-" + key), val == null ? "–" : f(val, key === "press" ? 0 : dec));
     let mn = null, mx = null;
     for (const r of rows) { const x = pick(r, dk); if (x == null) continue;
       if (!mn || x < mn.x) mn = { x, t: r.t }; if (!mx || x > mx.x) mx = { x, t: r.t }; }
@@ -629,7 +630,7 @@ function updateWindTile(v, t, ext = {}) {
   document.getElementById("u-wind").textContent = wLabel();
   document.querySelectorAll(".u2-wind").forEach(e => e.textContent = wLabel());
   const d = pick(v, "dir");
-  document.getElementById("wSpd").textContent = kmh(pick(v, "wind")) ?? "–";
+  setNum(document.getElementById("wSpd"), kmh(pick(v, "wind")) ?? "–");
   document.getElementById("wSpd").classList.toggle("ms", windUnit === "ms");
   document.getElementById("wGust").textContent = kmh(pick(v, "gust")) ?? "–";
   const hm = (x) => new Date(x * 1000).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
@@ -2328,19 +2329,26 @@ window.DIAL = (() => {
   };
 })();
 
+// ---------- Liczby w polach wartości: bez przecinka, cyfry dziesiętne 3/4 wysokości (jak na sterowniku eCoal) ----------
+function setNum(el, txt) {
+  const t = String(txt), i = t.lastIndexOf(",");
+  if (i < 0) { el.textContent = t; return; }
+  el.innerHTML = t.slice(0, i) + `<span class="dec">${t.slice(i + 1)}</span>`;
+}
+
 // ---------- Animacja zmiany wartości temperatury: licznik (przewijanie tylko przy zmianie jednostki °C / °F / K) ----------
 const TEMP_ANIM = "count";
 function animTemp(el, val, dec, ctx) {
   const show = (x) => x == null ? "–" : fmt(x, dec).replace("-", "−");
   const old = el._v, oldCtx = el._ctx; el._v = val; el._ctx = ctx;
-  if (old == null || val == null || old === val) { el.textContent = show(val); return; }
+  if (old == null || val == null || old === val) { setNum(el, show(val)); return; }
   const unitChanged = oldCtx && oldCtx[0] !== ctx[0];   // zmiana jednostki: bez animacji liczenia
   if (TEMP_ANIM === "slide" || unitChanged) {   // stara wartość odjeżdża w górę, nowa wjeżdża od dołu (w dół przy spadku)
     const dir = val > old ? 1 : -1;
-    if (!el.animate) { el.textContent = show(val); return; }
+    if (!el.animate) { setNum(el, show(val)); return; }
     el.getAnimations().forEach(a => a.cancel());
     el.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${-dir * 60}%)`, opacity: 0 }], { duration: 160, easing: "ease-in" }).onfinish = () => {
-      el.textContent = show(val);
+      setNum(el, show(val));
       el.animate([{ transform: `translateY(${dir * 60}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
     };
     return;
@@ -2350,8 +2358,8 @@ function animTemp(el, val, dec, ctx) {
   el.style.transition = "color .2s"; el.style.color = val > old ? "#e5a88f" : "#8fc1d4";
   const step = (now) => {
     const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = show(old + (val - old) * e);
-    if (k < 1) el._raf = requestAnimationFrame(step); else { el.textContent = show(val); el.style.color = ""; }
+    setNum(el, show(old + (val - old) * e));
+    if (k < 1) el._raf = requestAnimationFrame(step); else { setNum(el, show(val)); el.style.color = ""; }
   };
   el._raf = requestAnimationFrame(step);
 }
@@ -2474,6 +2482,6 @@ buildGauges();
 loadLatest().catch(err);
 setInterval(refresh, 5 * 60 * 1000);
 </script>
-<div style="position:fixed;right:10px;bottom:10px;z-index:60;background:#bf616a;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px">Podgląd – prędkość wiatru + suma opadów</div>
+<div style="position:fixed;right:10px;bottom:10px;z-index:60;background:#bf616a;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px">Podgląd – wiatr, cyfry dziesiętne, suma opadów</div>
 </body>
 </html>
