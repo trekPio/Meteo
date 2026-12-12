@@ -1,15 +1,15 @@
 {
- "t": 1797071097,
+ "t": 1797071456,
  "src": "auto",
- "fetched": 1797071134,
+ "fetched": 1797071459,
  "values": {
   "indoor.temperature": 22.0,
-  "indoor.humidity": 42.0,
-  "indoor.dew_point": 8.5,
+  "indoor.humidity": 43.0,
+  "indoor.dew_point": 8.8,
   "indoor.feels_like": 22.0,
   "indoor.app_tempin": 21.7,
-  "pressure.relative": 995.8,
-  "pressure.absolute": 995.8
+  "pressure.relative": 995.9,
+  "pressure.absolute": 995.9
  },
  "units": {
   "indoor.temperature": "℃",
