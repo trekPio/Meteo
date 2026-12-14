@@ -1,7 +1,7 @@
 {
- "t": 1797217496,
+ "t": 1797217796,
  "src": "auto",
- "fetched": 1797217529,
+ "fetched": 1797217842,
  "values": {
   "outdoor.temperature": -3.5,
   "outdoor.feels_like": -3.5,
@@ -26,11 +26,11 @@
   "rainfall_piezo.monthly": 28.2,
   "rainfall_piezo.yearly": 940.6,
   "wind.wind_speed": 1.2,
-  "wind.wind_gust": 2.3,
-  "wind.wind_direction": 341.0,
-  "wind.10_minute_average_wind_direction": 349.0,
-  "pressure.relative": 1001.2,
-  "pressure.absolute": 1001.2,
+  "wind.wind_gust": 2.1,
+  "wind.wind_direction": 355.0,
+  "wind.10_minute_average_wind_direction": 332.0,
+  "pressure.relative": 1001.1,
+  "pressure.absolute": 1001.1,
   "battery.haptic_array_battery": 3.06,
   "battery.haptic_array_capacitor": 2.3
  },
