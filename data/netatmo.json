@@ -1,5 +1,5 @@
 {
- "fetched": 1798145739,
+ "fetched": 1798146078,
  "home": [
   52.531,
   19.146
@@ -81,22 +81,6 @@
    "rain_live": 0
   },
   {
-   "id": "70:ee:50:2b:5c:5a",
-   "city": "Chodecz",
-   "street": null,
-   "lat": 52.4043711,
-   "lon": 19.0288023,
-   "alt": 128,
-   "km": 16.2,
-   "t": 1798145308,
-   "temp": 5.9,
-   "hum": 100,
-   "pres": 1014.7,
-   "rain_1h": 0.101,
-   "rain_24h": 7.373,
-   "rain_live": 0
-  },
-  {
    "id": "70:ee:50:a4:88:b8",
    "city": "Szpetal Górny",
    "street": null,
@@ -124,7 +108,7 @@
    "temp": 7.3,
    "hum": 93,
    "pres": 1011.8,
-   "rain_1h": 1.2120000000000002,
+   "rain_1h": 1.111,
    "rain_24h": 64.741,
    "rain_live": 0.101,
    "wind": 7,
@@ -140,16 +124,16 @@
    "lon": 18.9150943756104,
    "alt": 77,
    "km": 17.8,
-   "t": 1798145246,
-   "temp": 5.9,
+   "t": 1798145851,
+   "temp": 5.8,
    "hum": 93,
    "pres": 1008.2,
    "rain_1h": 0,
    "rain_24h": 7.676,
    "rain_live": 0,
    "wind": 2,
-   "wind_dir": 243,
-   "gust": 6,
+   "wind_dir": 249,
+   "gust": 5,
    "gust_dir": 359
   },
   {
