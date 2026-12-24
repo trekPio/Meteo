@@ -1,7 +1,7 @@
 {
- "t": 1798144796,
+ "t": 1798145096,
  "src": "auto",
- "fetched": 1798144850,
+ "fetched": 1798145149,
  "values": {
   "outdoor.temperature": 5.8,
   "outdoor.feels_like": 5.8,
@@ -26,8 +26,8 @@
   "rainfall_piezo.monthly": 51.0,
   "rainfall_piezo.yearly": 963.4,
   "wind.wind_speed": 1.2,
-  "wind.wind_gust": 1.7,
-  "wind.wind_direction": 341.0,
+  "wind.wind_gust": 2.2,
+  "wind.wind_direction": 343.0,
   "wind.10_minute_average_wind_direction": 344.0,
   "pressure.relative": 1000.4,
   "pressure.absolute": 1000.4,
