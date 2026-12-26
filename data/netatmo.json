@@ -1,5 +1,5 @@
 {
- "fetched": 1798244457,
+ "fetched": 1798244746,
  "home": [
   52.531,
   19.146
@@ -19,26 +19,6 @@
    "pres": 1034.8
   },
   {
-   "id": "70:ee:50:36:b7:d2",
-   "city": "Nowa Wieś",
-   "street": null,
-   "lat": 52.586651,
-   "lon": 18.998534,
-   "alt": 66,
-   "km": 11.7,
-   "t": 1798244041,
-   "temp": 4.2,
-   "hum": 91,
-   "pres": 1028.4,
-   "rain_1h": 0,
-   "rain_24h": 0,
-   "rain_live": 0,
-   "wind": 4,
-   "wind_dir": -1,
-   "gust": 7,
-   "gust_dir": 166
-  },
-  {
    "id": "70:ee:50:b5:01:0c",
    "city": "Włocławek",
    "street": null,
@@ -46,17 +26,17 @@
    "lon": 19.061559,
    "alt": 58,
    "km": 14.0,
-   "t": 1798244055,
+   "t": 1798244657,
    "temp": 4.4,
    "hum": 88,
-   "pres": 1020.1,
+   "pres": 1020.3,
    "rain_1h": 0,
    "rain_24h": 0,
    "rain_live": 0,
-   "wind": 3,
-   "wind_dir": 90,
+   "wind": 2,
+   "wind_dir": 67,
    "gust": 4,
-   "gust_dir": 76
+   "gust_dir": 90
   },
   {
    "id": "70:ee:50:00:5c:9e",
@@ -147,17 +127,17 @@
    "lon": 18.9150943756104,
    "alt": 77,
    "km": 17.8,
-   "t": 1798243988,
-   "temp": 4.2,
+   "t": 1798244593,
+   "temp": 4.1,
    "hum": 93,
-   "pres": 1027.6,
+   "pres": 1027.7,
    "rain_1h": 0,
    "rain_24h": 0,
    "rain_live": 0,
    "wind": 1,
-   "wind_dir": 135,
+   "wind_dir": 45,
    "gust": 3,
-   "gust_dir": 219
+   "gust_dir": 359
   },
   {
    "id": "70:ee:50:21:1d:a6",
